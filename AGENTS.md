@@ -10,6 +10,7 @@ It reads the subscribers, checks an issue, and sends it to a practice mail serve
 - Use uv for everything (run, add packages, tests). Do not use pip or a bare `python`.
 - Never use a real person's email address. Use `@example.com` addresses, and `@resend.dev` addresses for practice sends.
 - Commit and push after every step.
+- Behaviors first. I give the expected answers. You write them as checks, show them failing, then write the code.
 
 ## How I learn
 
