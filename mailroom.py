@@ -26,14 +26,18 @@ def count_by_group(subscribers: list[list[str]]) -> dict[str, int]:
     return counts
 
 
-def count_joined_since(subscribers: list[list[str]], run_date: str, days: int) -> int:
-    start: str = str(date.fromisoformat(run_date) - timedelta(days=days))
+def count_joined_between(subscribers: list[list[str]], start: str, run_date: str) -> int:
     count: int = 0
     for row in subscribers:
         joined: str = row[4]
         if joined >= start and joined <= run_date:
             count = count + 1
     return count
+
+
+def count_joined_since(subscribers: list[list[str]], run_date: str, days: int) -> int:
+    start: str = str(date.fromisoformat(run_date) - timedelta(days=days))
+    return count_joined_between(subscribers, start, run_date)
 
 
 def next_send(run_date: str) -> str:
@@ -62,6 +66,9 @@ if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
     if "--since-days" in sys.argv:
         days: int = int(get_option("--since-days", "0"))
         print("Joined in the last", days, "days:", count_joined_since(subscribers, run_date, days))
+    if "--since" in sys.argv:
+        start: str = get_option("--since", run_date)
+        print("Joined since", start + ":", count_joined_between(subscribers, start, run_date))
 
 if len(sys.argv) > 1 and sys.argv[1] == "next-send":
     run_date: str = get_option("--run-date", str(date.today()))
